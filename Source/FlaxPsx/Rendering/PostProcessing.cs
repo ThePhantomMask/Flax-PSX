@@ -201,8 +201,11 @@ public class PostProcessing : PostProcessEffect
     public override void OnDisable()
     {
         // Cleanup
-        MainRenderTask.Instance.RemoveCustomPostFx(this);
-        MainRenderTask.Instance.ActorsSource = ActorsSources.Scenes;
+        if (MainRenderTask.Instance)
+        {
+            MainRenderTask.Instance.RemoveCustomPostFx(this);
+            MainRenderTask.Instance.ActorsSource = ActorsSources.Scenes;
+        }
 
         if (_sceneRenderTask != null)
         {
